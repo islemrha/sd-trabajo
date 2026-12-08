@@ -46,8 +46,11 @@ public class Partida {
 		semaforos.get(siguiente).release();
 	}
 	
-	public synchronized void moverFicha(String nombre, int ficha, int movimiento) {
+	public synchronized boolean moverFicha(String nombre, int ficha, int movimiento) {
 		int[] posicionActual = piezas.get(nombre);
+		if (posicionActual[ficha] >= meta) {
+			return false;
+		}
 		posicionActual[ficha] = Math.min(meta, posicionActual[ficha] + movimiento);
 		
 		boolean haGanado = true;
@@ -61,6 +64,8 @@ public class Partida {
 		if(haGanado) {
 			finalizarPartida("Ha ganado " + nombre + "!");
 		}
+		
+		return true;
 	}
 	
 	public synchronized void finalizarPartida(String mensaje) {

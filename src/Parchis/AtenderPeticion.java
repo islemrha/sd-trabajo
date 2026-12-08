@@ -52,7 +52,13 @@ public class AtenderPeticion implements Runnable{
 				oos.flush();
 				
 				int ficha = ois.readInt();
-				partida.moverFicha(nombre, ficha, dado);
+				
+				while (!partida.moverFicha(nombre, ficha, dado)) {
+					oos.writeUTF("Ficha no valida");
+					oos.writeUTF("Esa ficha ya está en la meta. Elige otra (0-3):");
+					oos.flush();
+					ficha = ois.readInt();
+				}
 				
 				oos.writeUTF("Movimiento realizado");
 				oos.writeUTF("Posiciones actualizadas: " + partida.getPosiciones(nombre));
