@@ -11,6 +11,9 @@ public class Partida {
 	//Voy a usar semaforos para gestionar los turnos
 	private HashMap<String, Semaphore> semaforos = new HashMap<>();
 	
+	private static final int meta = 7;
+	private String ganador = null;
+	
 	public synchronized void addJugador(String nombre) {
 		if(jugadores.isEmpty()) {
 			semaforos.put(nombre, new Semaphore(1));
@@ -45,7 +48,35 @@ public class Partida {
 	
 	public synchronized void moverFicha(String nombre, int ficha, int movimiento) {
 		int[] posicionActual = piezas.get(nombre);
-		posicionActual[ficha] = posicionActual[ficha] + movimiento;
+		posicionActual[ficha] = Math.min(meta, posicionActual[ficha] + movimiento);
+		
+		boolean haGanado = true;
+		for(int pos : posicionActual) {
+			if(pos<meta) {
+				haGanado=false;
+				break;
+			}
+		}
+		
+		if(haGanado) {
+			finalizarPartida("Ha ganado " + nombre + "!");
+		}
+	}
+	
+	public synchronized void finalizarPartida(String mensaje) {
+		if(!terminada) {
+			this.terminada = true;
+			this.ganador = mensaje;
+			
+			for(Semaphore sem : semaforos.values()) {
+				sem.release();
+			}
+		}
+	}
+	
+	
+	public synchronized boolean getTerminada(){
+		return this.terminada;
 	}
 	
 	public int lanzarDado() {
@@ -54,8 +85,8 @@ public class Partida {
 		return n;
 	}
 	
-	public synchronized boolean getTerminada(){
-		return this.terminada;
+	public synchronized String getGanador() {
+		return this.ganador;
 	}
 	
 }

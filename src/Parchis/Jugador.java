@@ -22,24 +22,31 @@ public class Jugador {
 			//Bucle de turnos
 			boolean jugando = true;
 			while(jugando) {
-				System.out.println(ois.readUTF());
-				System.out.println(ois.readUTF());
-				System.out.println(ois.readUTF());
-				System.out.println(ois.readUTF());
+				String mensaje = ois.readUTF();
 				
-				int ficha = sc.nextInt();
-				
-				while(ficha<0 || ficha>3) {
-					System.out.println("Ficha no válida, introduce un número entre 0 y 3:");
-					ficha = sc.nextInt();
+				if(mensaje.equals("La partida ha terminado")) {
+					System.out.println(mensaje);
+					System.out.println(ois.readUTF());
+					jugando = false;
+				}else {
+					System.out.println(mensaje);
+					System.out.println(ois.readUTF());
+					System.out.println(ois.readUTF());
+					System.out.println(ois.readUTF());
+					
+					int ficha = sc.nextInt();
+					
+					while(ficha<0 || ficha>3) {
+						System.out.println("Ficha no válida, introduce un número entre 0 y 3:");
+						ficha = sc.nextInt();
+					}
+					
+					oos.writeInt(ficha);
+					oos.flush();
+					
+					System.out.println(ois.readUTF());
+					System.out.println(ois.readUTF());
 				}
-				
-				oos.writeInt(ficha);
-				oos.flush();
-				
-				System.out.println(ois.readUTF());
-				System.out.println(ois.readUTF());
-				
 			}
 			
 			

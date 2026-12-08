@@ -21,7 +21,7 @@ public class AtenderPeticion implements Runnable{
 		try(ObjectOutputStream oos = new ObjectOutputStream(s.getOutputStream());
 			ObjectInputStream ois = new ObjectInputStream(s.getInputStream())){
 			
-			oos.writeUTF("Introduce tu nombre");
+			oos.writeUTF("Introduce tu nombre:");
 			oos.flush();
 			String nombre = ois.readUTF();
 			partida.addJugador(nombre);
@@ -58,8 +58,15 @@ public class AtenderPeticion implements Runnable{
 				oos.writeUTF("Posiciones actualizadas: " + partida.getPosiciones(nombre));
 				oos.flush();
 				
-				partida.avanzarTurno();				
+				if (!partida.getTerminada()) {
+				    partida.avanzarTurno();
+				}
+				
 			}
+			
+			oos.writeUTF("La partida ha terminado");
+			oos.writeUTF(partida.getGanador());
+			oos.flush();
 			
 			
 		}catch(IOException | InterruptedException | BrokenBarrierException e) {
