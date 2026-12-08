@@ -17,6 +17,30 @@ public class Jugador {
 			
 			System.out.println(ois.readUTF());
 			System.out.println(ois.readUTF());
+			//Aquí ya ha empezado la partida
+			
+			//Bucle de turnos
+			boolean jugando = true;
+			while(jugando) {
+				System.out.println(ois.readUTF());
+				System.out.println(ois.readUTF());
+				System.out.println(ois.readUTF());
+				System.out.println(ois.readUTF());
+				
+				int ficha = sc.nextInt();
+				
+				while(ficha<0 || ficha>3) {
+					System.out.println("Ficha no válida, introduce un número entre 0 y 3:");
+					ficha = sc.nextInt();
+				}
+				
+				oos.writeInt(ficha);
+				oos.flush();
+				
+				System.out.println(ois.readUTF());
+				System.out.println(ois.readUTF());
+				
+			}
 			
 			
 		}catch(IOException e) {

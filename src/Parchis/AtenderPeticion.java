@@ -36,7 +36,29 @@ public class AtenderPeticion implements Runnable{
 			oos.flush();
 			
 			while(!partida.getTerminada()) {
+				//espera al turno con el semaforo que he creado en partida
+				partida.esperarTurno(nombre);
 				
+				//vuelvo a comprobarlo por si se ha acabado la partida durante la espera
+				if (partida.getTerminada()) {
+					break;
+				}
+				
+				int dado = partida.lanzarDado();
+				oos.writeUTF("TU TURNO");
+				oos.writeUTF("Has sacado un " + dado);
+				oos.writeUTF("Tus fichas estan en las posiciones " + partida.getPosiciones(nombre));
+				oos.writeUTF("Qué ficha quieres mover? (0-3)");
+				oos.flush();
+				
+				int ficha = ois.readInt();
+				partida.moverFicha(nombre, ficha, dado);
+				
+				oos.writeUTF("Movimiento realizado");
+				oos.writeUTF("Posiciones actualizadas: " + partida.getPosiciones(nombre));
+				oos.flush();
+				
+				partida.avanzarTurno();				
 			}
 			
 			
